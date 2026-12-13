@@ -11,6 +11,8 @@ export type Kind = 'video' | 'app' | 'custom'
 export interface Resource {
   id: string
   kind: 'app' | 'custom'
+  coverVersion?: string
+  coverKind?: 'homepage' | 'illustration' | 'pending' | 'offline'
   title: string
   category: string
   description: string
@@ -62,6 +64,7 @@ export interface Library {
   resources: Resource[]
   appCategories: string[]
   contentCategories: string[]
+  autoCovers?: boolean
   remote: boolean
   cloud: boolean
   clips: Clip[]

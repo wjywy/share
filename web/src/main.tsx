@@ -384,6 +384,39 @@ function App() {
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
   }, [panel])
+  const waiting =
+    library?.autoCovers &&
+    f.kind === 'app' &&
+    library.resources.some((x) => x.kind === 'app' && !x.coverKind)
+  useEffect(() => {
+    if (!waiting) return
+    const controller = new AbortController()
+    let tries = 0
+    const timer = window.setInterval(async () => {
+      if (document.hidden) return
+      if (++tries >= 12) window.clearInterval(timer)
+      try {
+        const { resources } = await api<Library>('library', 'GET', undefined, controller.signal)
+        const merge = (x: Resource) => {
+          if (x.coverKind || x.kind !== 'app') return x
+          const update = resources.find(
+            (v) => v.id === x.id && v.url === x.url && v.description === x.description,
+          )
+          return update?.coverKind
+            ? { ...x, coverKind: update.coverKind, coverVersion: update.coverVersion }
+            : x
+        }
+        setLibrary((prev) => (prev ? { ...prev, resources: prev.resources.map(merge) } : prev))
+        setPanel((prev) => (prev?.kind === 'resource' ? { ...prev, item: merge(prev.item) } : prev))
+      } catch {
+        /* a failed background check can wait for the next interval */
+      }
+    }, 10000)
+    return () => {
+      controller.abort()
+      window.clearInterval(timer)
+    }
+  }, [waiting, library?.resources.length])
   const change: Change = (v) => {
     setFilter((prev) => ({ ...prev, ...v }))
     setLimit(24)

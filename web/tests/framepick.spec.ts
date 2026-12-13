@@ -504,7 +504,9 @@ test('publish custom AI text without a URL and copy it on mobile', async ({ page
   await expect(page.getByRole('article')).toHaveCount(0)
 })
 
-test('AI apps use distinct theme covers and locally served brand marks', async ({ page }) => {
+test('AI apps show reviewed homepages or labeled individual AI artwork and brand marks', async ({
+  page,
+}) => {
   await button(page, 'AI 应用').click()
   await button(page, '加载更多').click()
   const cards = page.locator('article[data-kind=app]')
@@ -526,13 +528,26 @@ test('AI apps use distinct theme covers and locally served brand marks', async (
   expect(new Set(images.map((pair) => pair[0])).size).toBe(31)
   expect(new Set(images.map((pair) => pair[1])).size).toBe(31)
   for (const pair of images) {
-    expect(pair[0]).toContain('./art/')
+    expect(pair[0]).toMatch(/^\.\/api\/resources\/r[a-f0-9]+\/cover\/[0-9a-f]{20}$/)
     expect(pair[1]).toContain('./brands/')
   }
+  await expect(cards.locator('img[alt$="官网首页截图"]')).toHaveCount(28)
+  await expect(cards.locator('img[alt$="AI 功能插画"]')).toHaveCount(3)
+  await expect(cards.getByText('AI 生成', { exact: true })).toHaveCount(3)
+  await expect(cards.locator('img[src*="/art/"]')).toHaveCount(0)
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 850 })
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
   }
   await cards.first().locator('button').first().click()
   await expect(dialog(page).locator('img')).toHaveCount(2)
+  const fullSize = dialog(page).getByRole('link', { name: '查看官网截图原图（新标签页）' })
+  await expect(fullSize).toHaveAttribute('href', images[0][0]!)
+  const [view] = await Promise.all([page.waitForEvent('popup'), fullSize.click()])
+  await expect(view.locator('img')).toBeVisible()
+  await view.close()
+  await page.keyboard.press('Escape')
+  await cards.filter({ hasText: 'Gamma' }).locator('button').first().click()
+  await expect(dialog(page).getByText('AI 生成', { exact: true })).toBeVisible()
+  await expect(dialog(page).getByRole('link', { name: '查看官网截图原图（新标签页）' })).toHaveCount(0)
 })

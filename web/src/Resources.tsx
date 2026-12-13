@@ -9,6 +9,7 @@ import {
   Image,
   Layers,
   Music,
+  Maximize2,
   PenTool,
   Pencil,
   Search,
@@ -221,6 +222,9 @@ export function ResourceForm({ kind, library, editing, done, close, select }: En
             {library.remote && (
               <Hint>
                 收录内容将公开展示，请勿包含隐私、口令或带有访问凭证的链接。使用当前浏览器可编辑或删除。
+                {app &&
+                  library.autoCovers &&
+                  '系统会将公开域名交给截图服务，使用 AI 检查首页预览。截图不可用时根据填写的用途生成插画。'}
               </Hint>
             )}
             {editing && (
@@ -260,28 +264,42 @@ const iconMap: Record<string, typeof Shapes> = {
   提示词: Sparkles,
   文章: FileText,
 }
-const covers: Record<string, string[]> = {
-  图像设计: ['scan', 'coral', 'style', 'gem', 'rings', 'clay'],
-  视频创作: ['cinema', 'skate', 'car', 'wave', 'goldfish', 'dance'],
-  编程开发: ['laptop', 'interface', 'star', 'game', 'network'],
-  写作办公: ['study', 'chart', 'ebook', 'market', 'choice'],
-  音乐音频: ['music', 'synth', 'dance', 'sound', 'math'],
-  搜索研究: ['network', 'earth', 'bias', 'study', 'math'],
-  效率工具: ['motion', 'traffic', 'bulb', 'cloud', 'interface'],
-}
-function artwork(item: Resource) {
+function brandIcon(item: Resource) {
   const host = new URL(item.url).hostname.replace(/^www\./, '')
   const brand = brands[host as keyof typeof brands]
-  const pool = covers[item.category] || ['gem', 'bulb', 'hill', 'star', 'forest']
-  return {
-    logo: brand?.logo
-      ? './brands/' + brand.logo
-      : './api/resources/' + item.id + '/icon?host=' + encodeURIComponent(host),
-    art: brand?.art ?? pool[parseInt(item.id.slice(-6), 16) % pool.length],
-  }
+  return brand?.logo
+    ? './brands/' + brand.logo
+    : './api/resources/' + item.id + '/icon?host=' + encodeURIComponent(host)
 }
 function AppCover({ item, open }: { item: Resource; open?: () => void }) {
-  const picture = <img src={'./art/' + artwork(item).art + '.webp'} alt="" loading="lazy" />
+  const [failed, setFailed] = useState('')
+  const src = item.coverVersion ? './api/resources/' + item.id + '/cover/' + item.coverVersion : ''
+  const generated = item.coverKind === 'illustration'
+  const picture =
+    src && src !== failed ? (
+      <>
+        <img
+          src={src}
+          alt={item.title + (generated ? ' · AI 功能插画' : ' · 官网首页截图')}
+          loading={open ? 'lazy' : 'eager'}
+          onError={() => setFailed(src)}
+        />
+        {generated && <span className={s.illustrationLabel}>AI 生成</span>}
+      </>
+    ) : (
+      <span className={s.awaitingCover}>
+        <Emblem item={item} />
+        <span>
+          {src
+            ? '封面加载失败'
+            : item.coverKind === 'pending'
+              ? '封面待重试'
+              : item.coverKind === 'offline'
+                ? '暂无首页预览'
+                : '正在准备首页预览'}
+        </span>
+      </span>
+    )
   return open ? (
     <button
       type="button"
@@ -291,6 +309,20 @@ function AppCover({ item, open }: { item: Resource; open?: () => void }) {
     >
       {picture}
     </button>
+  ) : !generated && src && src !== failed ? (
+    <a
+      className={s.detailCover}
+      href={src}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="查看官网截图原图（新标签页）"
+      title="查看官网截图原图"
+    >
+      {picture}
+      <span className={s.previewZoom}>
+        <Maximize2 size={16} />
+      </span>
+    </a>
   ) : (
     <div className={s.detailCover}>{picture}</div>
   )
@@ -298,7 +330,7 @@ function AppCover({ item, open }: { item: Resource; open?: () => void }) {
 function Emblem({ item }: { item: Resource }) {
   const [failed, setFailed] = useState('')
   if (item.kind === 'app') {
-    const { logo } = artwork(item)
+    const logo = brandIcon(item)
     return (
       <span className={s.brandIcon} aria-hidden="true">
         {logo !== failed ? (

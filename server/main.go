@@ -94,7 +94,14 @@ func (a *app) library(w http.ResponseWriter, r *http.Request) {
 		fail(w, 500, "无法读取内容")
 		return
 	}
-	respond(w, 200, map[string]any{"clips": items, "categories": categories, "resources": entries, "appCategories": appCats, "contentCategories": contentCats, "remote": a.host != "", "cloud": a.secret != ""})
+	if !a.autoCovers() {
+		for i, x := range entries {
+			if x.Kind == "app" && x.CoverKind == "" {
+				entries[i].CoverKind = "offline"
+			}
+		}
+	}
+	respond(w, 200, map[string]any{"clips": items, "categories": categories, "resources": entries, "appCategories": appCats, "contentCategories": contentCats, "remote": a.host != "", "cloud": a.secret != "", "autoCovers": a.autoCovers()})
 }
 func (a *app) create(w http.ResponseWriter, r *http.Request) {
 	var items []Clip
@@ -277,6 +284,7 @@ func (a *app) handler(static string) http.Handler {
 		respond(w, 200, map[string]string{"service": "framepick", "status": "ok"})
 	})
 	mux.HandleFunc("GET /api/resources/{id}/icon", a.icon)
+	mux.HandleFunc("GET /api/resources/{id}/cover/{version}", a.cover)
 	mux.HandleFunc("POST /api/resources", a.resourceWrite)
 	mux.HandleFunc("PUT /api/resources/{id}", a.resourceWrite)
 	mux.HandleFunc("DELETE /api/resources/{id}", a.resourceWrite)
@@ -389,6 +397,7 @@ func main() {
 		return
 	}
 	go a.schedule(ctx)
+	go a.runCovers(ctx)
 	go func() {
 		<-ctx.Done()
 		end, cancel := context.WithTimeout(context.Background(), 6*time.Second)

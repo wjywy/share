@@ -1,134 +1,101 @@
 {
   "vivideo.ai": {
-    "logo": "vivideo.ai.svg",
-    "art": "cinema"
+    "logo": "vivideo.ai.svg"
   },
   "pippit.ai": {
-    "logo": "pippit.ai.ico",
-    "art": "dance"
+    "logo": "pippit.ai.ico"
   },
   "runwayml.com": {
-    "logo": "runwayml.com.png",
-    "art": "wave"
+    "logo": "runwayml.com.png"
   },
   "gamma.app": {
-    "logo": "gamma.app.png",
-    "art": "market"
+    "logo": "gamma.app.png"
   },
   "elevenlabs.io": {
-    "logo": "elevenlabs.io.png",
-    "art": "sound"
+    "logo": "elevenlabs.io.png"
   },
   "cursor.com": {
-    "logo": "cursor.com.png",
-    "art": "laptop"
+    "logo": "cursor.com.png"
   },
   "lovable.dev": {
-    "logo": "lovable.dev.png",
-    "art": "gem"
+    "logo": "lovable.dev.png"
   },
   "perplexity.ai": {
-    "logo": "perplexity.ai.ico",
-    "art": "network"
+    "logo": "perplexity.ai.ico"
   },
   "suno.com": {
-    "logo": "suno.com.png",
-    "art": "synth"
+    "logo": "suno.com.png"
   },
   "v0.app": {
-    "logo": "v0.app.png",
-    "art": "star"
+    "logo": "v0.app.png"
   },
   "recraft.ai": {
-    "logo": "recraft.ai.png",
-    "art": "rings"
+    "logo": "recraft.ai.png"
   },
   "ideogram.ai": {
-    "logo": "ideogram.ai.png",
-    "art": "village"
+    "logo": "ideogram.ai.png"
   },
   "photoroom.com": {
-    "logo": "photoroom.com.png",
-    "art": "case"
+    "logo": "photoroom.com.png"
   },
   "krea.ai": {
-    "logo": "krea.ai.png",
-    "art": "coral"
+    "logo": "krea.ai.png"
   },
   "heygen.com": {
-    "logo": "heygen.com.ico",
-    "art": "float"
+    "logo": "heygen.com.ico"
   },
   "descript.com": {
-    "logo": "descript.com.png",
-    "art": "scan"
+    "logo": "descript.com.png"
   },
   "udio.com": {
-    "logo": "udio.com.ico",
-    "art": "music"
+    "logo": "udio.com.ico"
   },
   "napkin.ai": {
-    "logo": "napkin.ai.png",
-    "art": "chart"
+    "logo": "napkin.ai.png"
   },
   "bolt.new": {
-    "logo": "bolt.new.png",
-    "art": "game"
+    "logo": "bolt.new.png"
   },
   "relume.io": {
-    "logo": "relume.io.png",
-    "art": "interface"
+    "logo": "relume.io.png"
   },
   "consensus.app": {
-    "logo": "consensus.app.png",
-    "art": "bias"
+    "logo": "consensus.app.png"
   },
   "elicit.com": {
-    "logo": "elicit.com.png",
-    "art": "math"
+    "logo": "elicit.com.png"
   },
   "notion.com": {
-    "logo": "notion.com.png",
-    "art": "ebook"
+    "logo": "notion.com.png"
   },
   "make.com": {
-    "logo": "make.com.png",
-    "art": "traffic"
+    "logo": "make.com.png"
   },
   "taskade.com": {
-    "logo": "taskade.com.png",
-    "art": "cloud"
+    "logo": "taskade.com.png"
   },
   "otter.ai": {
-    "logo": "otter.ai.png",
-    "art": "river"
+    "logo": "otter.ai.png"
   },
   "dify.ai": {
-    "logo": "dify.ai.svg",
-    "art": "motion"
+    "logo": "dify.ai.svg"
   },
   "kimi.com": {
-    "logo": "kimi.com.png",
-    "art": "bulb"
+    "logo": "kimi.com.png"
   },
   "doubao.com": {
-    "logo": "doubao.com.png",
-    "art": "cat"
+    "logo": "doubao.com.png"
   },
   "jimeng.jianying.com": {
-    "logo": "jimeng.jianying.com.ico",
-    "art": "myth"
+    "logo": "jimeng.jianying.com.ico"
   },
   "ima.qq.com": {
-    "logo": "ima.qq.com.svg",
-    "art": "study"
+    "logo": "ima.qq.com.svg"
   },
   "aminer.cn": {
-    "logo": "aminer.cn.ico",
-    "art": "earth"
+    "logo": "aminer.cn.ico"
   },
   "islide.cc": {
-    "logo": "islide.cc.ico",
-    "art": "choice"
+    "logo": "islide.cc.ico"
   }
 }

@@ -58,7 +58,10 @@ func (a *app) deepPost(ctx context.Context, endpoint string, body, out any) erro
 }
 
 func (a *app) chat(ctx context.Context, system, input string, limit int, dest any) error {
-	body := map[string]any{"model": a.text, "stream": false, "thinking": map[string]string{"type": "disabled"}, "response_format": map[string]string{"type": "json_object"}, "temperature": 0.15, "max_tokens": limit, "messages": []map[string]string{{"role": "system", "content": system}, {"role": "user", "content": input}}}
+	return a.multimodal(ctx, a.text, system, input, limit, dest)
+}
+func (a *app) multimodal(ctx context.Context, model, system string, input any, limit int, dest any) error {
+	body := map[string]any{"model": model, "stream": false, "thinking": map[string]string{"type": "disabled"}, "response_format": map[string]string{"type": "json_object"}, "temperature": 0.15, "max_tokens": limit, "messages": []map[string]any{{"role": "system", "content": system}, {"role": "user", "content": input}}}
 	var res struct {
 		Choices []struct {
 			Message struct{ Content string }

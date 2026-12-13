@@ -23,19 +23,21 @@ import (
 var builtins []byte
 
 type Resource struct {
-	ID          string   `json:"id,omitempty"`
-	Kind        string   `json:"kind"`
-	URL         string   `json:"url"`
-	Title       string   `json:"title"`
-	Category    string   `json:"category"`
-	Description string   `json:"description"`
-	Body        string   `json:"body,omitempty"`
-	Tags        []string `json:"tags"`
-	Source      string   `json:"source,omitempty"`
-	Added       int64    `json:"added,omitempty"`
-	Saved       int64    `json:"saved,omitempty"`
-	Mine        bool     `json:"mine,omitempty"`
-	Confirmed   bool     `json:"confirmed,omitempty"`
+	ID           string   `json:"id,omitempty"`
+	Kind         string   `json:"kind"`
+	URL          string   `json:"url"`
+	Title        string   `json:"title"`
+	Category     string   `json:"category"`
+	Description  string   `json:"description"`
+	Body         string   `json:"body,omitempty"`
+	Tags         []string `json:"tags"`
+	Source       string   `json:"source,omitempty"`
+	Added        int64    `json:"added,omitempty"`
+	Saved        int64    `json:"saved,omitempty"`
+	Mine         bool     `json:"mine,omitempty"`
+	Confirmed    bool     `json:"confirmed,omitempty"`
+	CoverKind    string   `json:"coverKind,omitempty"`
+	CoverVersion string   `json:"coverVersion,omitempty"`
 }
 
 var appCats = []string{"图像设计", "视频创作", "编程开发", "写作办公", "音乐音频", "搜索研究", "效率工具", "其他"}
@@ -170,7 +172,7 @@ func initCollections(db *sql.DB) error {
 			return err
 		}
 	}
-	return nil
+	return initCovers(db)
 }
 
 func storeResource(db *sql.DB, in Resource, source, owner string) (Resource, bool, error) {
@@ -197,7 +199,7 @@ func storeResource(db *sql.DB, in Resource, source, owner string) (Resource, boo
 }
 
 func resources(db *sql.DB, who string) ([]Resource, error) {
-	rows, err := db.Query(`SELECT data,owner,coalesce(m.stamp,0) FROM resources r LEFT JOIN marks m ON m.item=r.id AND m.visitor=? ORDER BY json_extract(CAST(r.data AS TEXT),'$.added') DESC, r.rowid DESC`, who)
+	rows, err := db.Query(`SELECT r.data,r.owner,coalesce(m.stamp,0),coalesce(c.kind,''),coalesce(c.version,'') FROM resources r LEFT JOIN covers c ON c.item=r.id LEFT JOIN marks m ON m.item=r.id AND m.visitor=? ORDER BY json_extract(CAST(r.data AS TEXT),'$.added') DESC, r.rowid DESC`, who)
 	if err != nil {
 		return nil, err
 	}
@@ -205,10 +207,10 @@ func resources(db *sql.DB, who string) ([]Resource, error) {
 	list := []Resource{}
 	for rows.Next() {
 		var b []byte
-		var owner string
+		var owner, kind, version string
 		var stamp int64
 		var x Resource
-		if e := rows.Scan(&b, &owner, &stamp); e != nil {
+		if e := rows.Scan(&b, &owner, &stamp, &kind, &version); e != nil {
 			return nil, e
 		}
 		if e := json.Unmarshal(b, &x); e != nil {
@@ -216,6 +218,7 @@ func resources(db *sql.DB, who string) ([]Resource, error) {
 		}
 		x.Mine = owner == who && owner != ""
 		x.Saved = stamp
+		x.CoverKind, x.CoverVersion = kind, version
 		list = append(list, x)
 	}
 	return list, rows.Err()
