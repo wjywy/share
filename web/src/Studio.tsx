@@ -184,6 +184,7 @@ export function Studio({
             )}
           </span>
           <p>{c.ai.detail}</p>
+          {c.subject && <p>{c.subject}</p>}
         </div>
         {c.platform === '小红书' && <Hint>小红书分享链接可能需在 App 内登录后查看。</Hint>}
         <div className={s.recipe}>
@@ -440,7 +441,13 @@ export function Studio({
           ]
             .filter(Boolean)
             .join(' · ')}
-          。主题图为独立创作，作品在原平台播放。
+          。
+          {c.coverKind === 'original'
+            ? '封面来自原视频。'
+            : c.coverVersion
+              ? 'AI 配图根据作品资料生成。'
+              : ''}
+          作品在原平台播放。
         </Hint>
       </div>
       <footer className={s.footer}>

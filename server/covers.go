@@ -113,6 +113,9 @@ func (a *app) cover(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
+	sendImage(w, kind, img)
+}
+func sendImage(w http.ResponseWriter, kind string, img []byte) {
 	mime := "image/jpeg"
 	if kind == illustration {
 		mime = "image/svg+xml"

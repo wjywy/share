@@ -79,10 +79,10 @@ func TestCuration(t *testing.T) {
 	art := map[string]bool{}
 	for _, c := range data.Clips {
 		platforms[c.Platform] = true
-		if c.AI.validate() != nil || c.Method == "" || len(c.Tags) < 1 || art[c.Art] {
+		if c.AI.validate() != nil || c.Method == "" || len(c.Tags) < 1 || c.CoverVersion == "" || art[c.CoverVersion] {
 			t.Fatal(c.Title)
 		}
-		art[c.Art] = true
+		art[c.CoverVersion] = true
 	}
 	if len(platforms) != 4 {
 		t.Fatal("seed platform coverage")
@@ -306,7 +306,7 @@ func TestCuratedMetricRefresh(t *testing.T) {
 	}
 	defer db.Close()
 	item, e := byID(db, first.ID)
-	if e != nil || item.Saved != 42 || item.Title != first.Title || item.Art != first.Art || item.Likes == nil || *item.Likes != likes || !strings.HasPrefix(item.MetricSource, "同步 · ") {
+	if e != nil || item.Saved != 42 || item.Title != first.Title || item.CoverVersion != first.CoverVersion || item.Likes == nil || *item.Likes != likes || !strings.HasPrefix(item.MetricSource, "同步 · ") {
 		t.Fatal(item, e)
 	}
 }
@@ -431,7 +431,7 @@ func TestMotionPlanTransfersCuesAndRejectsBareTiming(t *testing.T) {
 	var star Clip
 	list, _ := all(a.db)
 	for _, c := range list {
-		if c.Art == "star" {
+		if c.URL == "https://x.com/Remotion/status/2013626968386765291" {
 			star = c
 			break
 		}

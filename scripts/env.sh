@@ -8,6 +8,6 @@ if ! node -e 'process.exit(Number(process.versions.node.split(".")[0])>=22?0:1)'
     if [ -x "$candidate/node" ]; then export PATH="$candidate:$PATH"; fi
   done
 fi
-command -v go >/dev/null || { echo "请安装 Go 1.25 或更新版本"; exit 1; }
+command -v go >/dev/null || { echo "请安装 Go 1.26 或更新版本"; exit 1; }
 command -v npm >/dev/null || { echo "请安装 Node.js 22.12 或更新版本"; exit 1; }
 if [ ! -x web/node_modules/.bin/vite ]; then (cd web && npm ci); fi

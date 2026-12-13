@@ -36,7 +36,9 @@ type Clip struct {
 	Likes        *int64   `json:"likes,omitempty"`
 	Views        *int64   `json:"views,omitempty"`
 	MetricSource string   `json:"metricSource,omitempty"`
-	Art          string   `json:"art"`
+	Subject      string   `json:"subject,omitempty"`
+	CoverKind    string   `json:"coverKind,omitempty"`
+	CoverVersion string   `json:"coverVersion,omitempty"`
 	Idea         string   `json:"idea"`
 	Method       string   `json:"method"`
 	Notes        string   `json:"notes,omitempty"`
@@ -46,7 +48,6 @@ type Clip struct {
 }
 
 var categories = []string{"知识科普", "创意广告", "剧情短片", "设计动效", "旅行风光", "生活美食", "音乐舞蹈", "其他"}
-var art = []string{"math", "cookie", "myth", "star", "hill", "breakfast", "dance", "chart"}
 var rules = []struct{ word, cat, tag string }{
 	{"vibe知识|vibe 知识|科普|算法|知识|硬件|科学|tutorial|how to|学习", "知识科普", "知识讲解"},
 	{"product|广告|品牌|发布会|产品|launch|demo|展示|汽车", "创意广告", "产品展示"},
@@ -169,6 +170,11 @@ func normalize(c Clip, source string) (Clip, error) {
 		return c, errors.New("热度数据超出范围")
 	}
 	c.Notes = shorten(c.Notes, 1500)
+	c.Subject = shorten(c.Subject, 240)
+	c.CoverKind, c.CoverVersion = "", ""
+	if unsafeText.MatchString(c.Subject) {
+		return c, errors.New("画面描述请使用纯文字，不含链接或指令")
+	}
 	if source == "精选" && c.EvidenceURL != "" {
 		record, err := url.Parse(c.EvidenceURL)
 		if err != nil || record.Scheme != "https" || record.Host == "" || record.User != nil {
@@ -187,7 +193,7 @@ func normalize(c Clip, source string) (Clip, error) {
 			c.EvidenceURL = safe
 		}
 		c.MetricSource = source + " · " + time.Now().Format("2006-01-02")
-		c.Art = ""
+
 		c.Method = ""
 		c.Idea = ""
 	}
@@ -235,17 +241,6 @@ func normalize(c Clip, source string) (Clip, error) {
 	if len(tags) == 0 {
 		add(c.Category)
 	}
-	if c.Art == "" {
-		c.Art = art[i]
-		for _, match := range []struct{ term, image string }{
-			{"网络|互联网|通信", "network"}, {"海浪|冲浪|海边", "wave"}, {"汽车|赛车", "car"}, {"统计|数据|图表", "chart"}, {"用户界面|ui |网页|网站", "interface"}, {"电脑|编程|代码", "laptop"}, {"数码|阅读器", "ebook"}, {"市场|商业", "market"}, {"学习|读书", "study"}, {"选择|取舍", "choice"}, {"声音|声效", "sound"}, {"音乐|弦|乐理", "music"}, {"树林|森林", "forest"}, {"足球|球赛", "football"}, {"猫|宠物", "cat"}, {"数学|方程", "math"}, {"跑步|运动", "run"}, {"魔术|悬浮", "float"}, {"光|灵感", "bulb"},
-		} {
-			if containsWord(description, match.term) {
-				c.Art = match.image
-				break
-			}
-		}
-	}
 	c.Tags = tags
 	c.Source = source
 	c.Added = time.Now().UnixMilli()
@@ -278,6 +273,10 @@ func database(name string) (*sql.DB, error) {
 		_, err = insertMany(db, seed, "精选")
 	}
 	if err != nil {
+		db.Close()
+		return nil, err
+	}
+	if err = initPosters(db); err != nil {
 		db.Close()
 		return nil, err
 	}
@@ -414,15 +413,19 @@ func scan(row interface{ Scan(...any) error }) (Clip, error) {
 	c.Saved = saved
 	return c, err
 }
+
+const withPoster = `SELECT json_set(CAST(c.data AS TEXT),'$.coverKind',coalesce(p.kind,''),'$.coverVersion',coalesce(p.version,'')),c.saved
+ FROM clips c LEFT JOIN clip_covers p ON p.item=c.id `
+
 func byID(db *sql.DB, id string) (Clip, error) {
-	c, err := scan(db.QueryRow("SELECT data,saved FROM clips WHERE id=?", id))
+	c, err := scan(db.QueryRow(withPoster+"WHERE c.id=?", id))
 	if err == nil && c.validateAI() != nil {
 		return Clip{}, sql.ErrNoRows
 	}
 	return c, err
 }
 func all(db *sql.DB) ([]Clip, error) {
-	rows, err := db.Query("SELECT data,saved FROM clips ORDER BY source='精选', CASE WHEN source='精选' THEN rowid ELSE -rowid END")
+	rows, err := db.Query(withPoster + "ORDER BY c.source='精选', CASE WHEN c.source='精选' THEN c.rowid ELSE -c.rowid END")
 	if err != nil {
 		return nil, err
 	}
@@ -438,55 +441,6 @@ func all(db *sql.DB) ([]Clip, error) {
 		}
 	}
 	slices.SortStableFunc(items, func(a, b Clip) int { return a.Rank - b.Rank })
-	assignArt(items)
-	return items, rows.Err()
-}
 
-// Reuse only original illustrations. Prefer the subject, and distribute
-// repeated themes across the gallery, including previously imported rows.
-func assignArt(items []Clip) {
-	groups := map[string][]string{
-		"知识科普": {"study", "bias", "scan", "ebook", "chart", "network", "math"},
-		"创意广告": {"style", "market", "car", "cookie", "float", "case", "rings"},
-		"剧情短片": {"cinema", "cloud", "float", "camp", "clay", "forest", "game"},
-		"设计动效": {"scan", "style", "float", "motion", "interface", "laptop", "rings"},
-		"旅行风光": {"camp", "cloud", "hill", "river", "village", "wave", "forest"},
-		"生活美食": {"croissant", "cookie", "breakfast", "cat", "pup", "kiln", "village"},
-		"音乐舞蹈": {"sound", "run", "football", "dance", "skate", "music", "synth"},
-	}
-	matches := []struct{ key, name string }{
-		{"太空|科幻|深空|宇宙", "earth"}, {"魔兽|游戏", "game"}, {"卡通|黏土", "clay"}, {"换脸|人物|电影", "cinema"},
-		{"界面|卡片|页面", "interface"}, {"代码|编程|程序", "laptop"}, {"品牌|时尚", "style"}, {"摄影|拍摄", "scan"},
-	}
-	used := map[string]int{}
-	for _, c := range items {
-		if c.Source == "精选" {
-			used[c.Art] = 1
-		}
-	}
-	for i, c := range items {
-		if c.Source == "精选" {
-			continue
-		}
-		pool := groups[c.Category]
-		if len(pool) == 0 {
-			pool = []string{"style", "study", "cloud", "cinema", "float", "market", "camp"}
-		}
-		best := c.Art
-		for _, m := range matches {
-			if containsWord(c.Title, m.key) {
-				best = m.name
-				break
-			}
-		}
-		if used[best] > 0 {
-			for _, alt := range pool {
-				if used[alt] < used[best] {
-					best = alt
-				}
-			}
-		}
-		items[i].Art = best
-		used[best]++
-	}
+	return items, rows.Err()
 }

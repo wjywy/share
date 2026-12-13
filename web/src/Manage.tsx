@@ -1,15 +1,7 @@
 import { KindPicker } from './Resources'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { discovery } from './prompt'
-import {
-  Check,
-  ClipboardCopy,
-  FileJson,
-  LoaderCircle,
-  RefreshCw,
-  Trash2,
-  Upload,
-} from 'lucide-react'
+import { Check, ClipboardCopy, FileJson, LoaderCircle, RefreshCw, Trash2, Upload } from 'lucide-react'
 import {
   api,
   errorText,
@@ -58,6 +50,7 @@ export function Importer({
   const [detail, setDetail] = useState(edit?.ai.detail || '')
   const [input, setInput] = useState(initial?.url || '')
   const [title, setTitle] = useState<string | null>(initial?.title ?? null)
+  const [subject, setSubject] = useState(initial?.subject || '')
   const [notes, setNotes] = useState(initial?.notes || '')
   const [category, setCategory] = useState(initial?.category || '')
   const [tags, setTags] = useState(initial?.tags?.join('，') || '')
@@ -132,6 +125,7 @@ export function Importer({
       url: parsed.url,
       title: displayTitle,
       notes,
+      subject,
       category,
       tags: tags
         .split(/[,，、#\n]/)
@@ -152,10 +146,7 @@ export function Importer({
       const repeated = list.length - result.count
       await done(
         result.count
-          ? '已收录 ' +
-              result.count +
-              ' 条作品' +
-              (repeated ? '，跳过 ' + repeated + ' 条重复作品' : '')
+          ? '已收录 ' + result.count + ' 条作品' + (repeated ? '，跳过 ' + repeated + ' 条重复作品' : '')
           : '作品已在库中',
         list.length === 1 ? result.id : undefined,
       )
@@ -285,14 +276,11 @@ export function Importer({
                       onFocus={(e) => e.target.select()}
                     />
                   )}
-                  <Hint>
-                    把指令发给能联网的 Codex 或其他 AI，核对链接后将返回的 JSON 粘贴到下方。
-                  </Hint>
+                  <Hint>把指令发给能联网的 Codex 或其他 AI，核对链接后将返回的 JSON 粘贴到下方。</Hint>
                 </div>
               </details>
               <Hint>
-                仅收录 AI 创作的作品。每条须包含链接、标题和 AI 创作依据，最多 {remote ? 20 : 500}{' '}
-                条。
+                仅收录 AI 创作的作品。每条须包含链接、标题和 AI 创作依据，最多 {remote ? 20 : 500} 条。
               </Hint>
               <label>
                 粘贴 JSON 数组
@@ -436,6 +424,17 @@ export function Importer({
                     />
                   </label>
                   <label>
+                    画面描述（选填，公开）
+                    <textarea
+                      rows={2}
+                      className={s.input}
+                      value={subject}
+                      maxLength={240}
+                      onChange={(e) => setSubject(e.target.value)}
+                      placeholder="例如，一只橘猫在厨房搅汤，小猫探头看着锅里"
+                    />
+                  </label>
+                  <label>
                     观察笔记
                     <textarea
                       rows={4}
@@ -486,7 +485,7 @@ export function Importer({
                       </div>
                     </div>
                   </details>
-                  <Hint>只保存链接和填写的资料。站内显示独立主题图，原作品在发布平台打开。</Hint>
+                  <Hint>优先使用原视频封面。取不到时，AI 会依据标题、画面描述和创作依据单独配图。</Hint>
                 </>
               )}
             </div>
@@ -530,13 +529,7 @@ export function Importer({
             ) : (
               <Check size={17} />
             )}
-            {edit
-              ? '保存修改'
-              : batch
-                ? '确认导入'
-                : preview?.existing
-                  ? '打开已有作品'
-                  : '收录并仿写'}
+            {edit ? '保存修改' : batch ? '确认导入' : preview?.existing ? '打开已有作品' : '收录并仿写'}
           </button>
         </footer>
       </form>
@@ -673,7 +666,9 @@ export function Settings({
             TikTok 数据取自 Urlebird 公开页快照。
           </p>
           <p>
-            应用封面优先展示官网首页快照，未能取得可用截图时展示标有「AI 生成」的功能插画。官网可能更新，请以实际页面为准。视频主题图为独立创作。
+            应用封面优先展示官网首页快照，未能取得可用截图时展示标有「AI
+            生成」的功能插画。官网可能更新，请以实际页面为准。视频使用原封面或按该作品资料生成的 AI
+            配图，点击可前往原平台。
           </p>
         </div>
         {err && <Hint error>{err}</Hint>}

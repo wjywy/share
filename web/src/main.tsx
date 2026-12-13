@@ -385,9 +385,10 @@ function App() {
     return () => window.removeEventListener('keydown', key)
   }, [panel])
   const waiting =
-    library?.autoCovers &&
-    f.kind === 'app' &&
-    library.resources.some((x) => x.kind === 'app' && !x.coverKind)
+    (library?.autoCovers &&
+      f.kind === 'app' &&
+      library.resources.some((x) => x.kind === 'app' && !x.coverKind)) ||
+    (library?.videoCovers && f.kind === 'video' && library.clips.some((x) => !x.coverKind))
   useEffect(() => {
     if (!waiting) return
     const controller = new AbortController()
@@ -396,7 +397,7 @@ function App() {
       if (document.hidden) return
       if (++tries >= 12) window.clearInterval(timer)
       try {
-        const { resources } = await api<Library>('library', 'GET', undefined, controller.signal)
+        const { resources, clips } = await api<Library>('library', 'GET', undefined, controller.signal)
         const merge = (x: Resource) => {
           if (x.coverKind || x.kind !== 'app') return x
           const update = resources.find(
@@ -406,8 +407,31 @@ function App() {
             ? { ...x, coverKind: update.coverKind, coverVersion: update.coverVersion }
             : x
         }
-        setLibrary((prev) => (prev ? { ...prev, resources: prev.resources.map(merge) } : prev))
-        setPanel((prev) => (prev?.kind === 'resource' ? { ...prev, item: merge(prev.item) } : prev))
+        const mergeClip = (x: Clip) => {
+          if (x.coverKind) return x
+          const update = clips.find(
+            (v) =>
+              v.id === x.id &&
+              v.title === x.title &&
+              v.subject === x.subject &&
+              v.ai.detail === x.ai.detail,
+          )
+          return update?.coverKind
+            ? { ...x, coverKind: update.coverKind, coverVersion: update.coverVersion }
+            : x
+        }
+        setLibrary((prev) =>
+          prev
+            ? { ...prev, resources: prev.resources.map(merge), clips: prev.clips.map(mergeClip) }
+            : prev,
+        )
+        setPanel((prev) =>
+          prev?.kind === 'resource'
+            ? { ...prev, item: merge(prev.item) }
+            : prev?.kind === 'studio' && !prev.clip.coverKind
+              ? { ...prev, clip: mergeClip(prev.clip) }
+              : prev,
+        )
       } catch {
         /* a failed background check can wait for the next interval */
       }
@@ -416,7 +440,7 @@ function App() {
       controller.abort()
       window.clearInterval(timer)
     }
-  }, [waiting, library?.resources.length])
+  }, [waiting, f.kind, library?.resources.length, library?.clips.length])
   const change: Change = (v) => {
     setFilter((prev) => ({ ...prev, ...v }))
     setLimit(24)
@@ -737,7 +761,7 @@ function App() {
         {size > 0 && (
           <div className={s.note}>
             {videos
-              ? '只收录 AI 创作的作品 · 主题图为独立创作，点击前往原平台'
+              ? '只收录 AI 创作的作品 · 点击封面在原平台观看'
               : f.kind === 'app'
                 ? '独立应用每日检索 · 点击域名访问原站'
                 : '社区分享 · 请尊重原作者的使用许可'}{' '}

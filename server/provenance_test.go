@@ -188,10 +188,10 @@ func TestCatalogProofAndReferences(t *testing.T) {
 	}
 	for _, c := range list {
 		if c.AI.validate() != nil || c.AI.Basis == "本人创作" {
-			t.Errorf("invalid disclosure for %s", c.Art)
+			t.Errorf("invalid disclosure for %s", c.Title)
 		}
 		if c.AI.Basis == "制作记录" && !strings.HasPrefix(c.EvidenceURL, "https://") {
-			t.Errorf("missing production record for %s", c.Art)
+			t.Errorf("missing production record for %s", c.Title)
 		}
 	}
 	clip := Clip{URL: "https://v.douyin.com/testEvidence/", Title: "只有主题图", AI: proof(), EvidenceURL: "https://example.invalid/untrusted"}

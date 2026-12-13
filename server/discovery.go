@@ -112,14 +112,16 @@ func quotesMatch(s, q string) bool {
 }
 
 type discoveryResult struct {
-	Index    int      `json:"index"`
-	Title    string   `json:"title"`
-	Category string   `json:"category"`
-	Tags     []string `json:"tags"`
-	Quote    string   `json:"quote"`
-	Detail   string   `json:"detail"`
-	Method   string   `json:"method"`
-	Basis    string   `json:"basis"`
+	Subject      string   `json:"subject"`
+	SubjectQuote string   `json:"subjectQuote"`
+	Index        int      `json:"index"`
+	Title        string   `json:"title"`
+	Category     string   `json:"category"`
+	Tags         []string `json:"tags"`
+	Quote        string   `json:"quote"`
+	Detail       string   `json:"detail"`
+	Method       string   `json:"method"`
+	Basis        string   `json:"basis"`
 }
 
 func (d discoveryResult) clean() bool {
@@ -189,7 +191,7 @@ func (a *app) findVideos(ctx context.Context, platform string) (string, error) {
 	}
 	pages := a.videoPages(hits, platform)
 	count := 0
-	system := `筛选发布在` + platform + `的具体 AI 视频作品。URL 与说明必须为同一作品；不确定时跳过。必须有明确作者声明或具体制作记录，AI 生成核心影像、动画代码或音乐。不得依据话题、泛泛提到 AI、教程、营销和推测。quote 必须含 AI 或工具名和创作动作。title 为自拟中文短标题，detail 为8至130字的中文创作依据，明确工具生成了什么。category 取` + strings.Join(categories, "、") + `。仅输出 JSON {"items":[{"index":1,"title":"标题","category":"设计动效","tags":["生成动画","图形"],"quote":"证据原文","detail":"作者明确说明用可灵生成了动画画面","method":"视频生成","basis":"作者声明"}]}。method 取视频生成、图生视频、代码动画、音乐生成。basis 取作者声明或制作记录。AI 编程生成的动画可加 Vibe Coding 标签。`
+	system := `筛选发布在` + platform + `的具体 AI 视频作品。URL 与说明必须为同一作品；不确定时跳过。必须有明确作者声明或具体制作记录，AI 生成核心影像、动画代码或音乐。不得依据话题、泛泛提到 AI、教程、营销和推测。quote 必须含 AI 或工具名和创作动作。title 为自拟中文短标题，detail 为8至130字的中文创作依据，明确工具生成了什么。subject 用一句简体中文概括这条视频实际出现的主体、动作与环境，优先保留能辨别本片的画面细节。subjectQuote 必须是这条 text 中能证明主体的连续原文，6 至 100 字。不能从工具名、分类或标题猜测，不清楚时两项留空。category 取` + strings.Join(categories, "、") + `。仅输出 JSON {"items":[{"index":1,"title":"标题","subject":"片中画面描述","subjectQuote":"画面依据原文","category":"设计动效","tags":["生成动画","图形"],"quote":"证据原文","detail":"作者明确说明用可灵生成了动画画面","method":"视频生成","basis":"作者声明"}]}。method 取视频生成、图生视频、代码动画、音乐生成。basis 取作者声明或制作记录。AI 编程生成的动画可加 Vibe Coding 标签。`
 	err := a.classify(ctx, system, pages, func(p candidatePage, d discoveryResult) error {
 		if !slices.Contains([]string{"作者声明", "制作记录"}, d.Basis) || !agent.MatchString(d.Quote) || !videoWords.MatchString(p.Text) || !slices.Contains(categories, d.Category) {
 			return nil
@@ -204,6 +206,9 @@ func (a *app) findVideos(ctx context.Context, platform string) (string, error) {
 		c := Clip{Title: d.Title, URL: p.URL, Category: d.Category, Tags: d.Tags, AI: AIProof{Method: d.Method, Basis: d.Basis, Detail: d.Detail}}
 		if c.AI.validate() != nil {
 			return nil
+		}
+		if quotesMatch(p.Text, d.SubjectQuote) && !unsafeText.MatchString(d.Subject) {
+			c.Subject = shorten(d.Subject, 240)
 		}
 		c.EvidenceURL = p.Source
 		if strings.Split(p.Source, "?")[0] == strings.Split(p.URL, "?")[0] {

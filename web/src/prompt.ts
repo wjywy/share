@@ -116,6 +116,6 @@ export function discovery(topic: string, categories: string[]) {
     'url 为视频原链接，title 为自行概述的短标题。category 是 ' +
       categories.join('、') +
       ' 之一。tags 为题材、表现手法等组成的字符串数组。notes 概述手法，标明依据、数据来源和核验日期。仅凭标题推测时请注明。',
-    '可选字段 published 为 YYYY-MM-DD，likes 和 views 分别为作品点赞数与播放量，使用非负整数。未知项省略，不得虚构，不要把账号总赞数、评论数或帖文曝光当作视频指标。无可靠结果时返回 []。',
+    '有具体的作品画面依据时，subject 用一句话概括该视频出现的主体、动作和场景，资料不足则省略。可选字段 published 为 YYYY-MM-DD，likes 和 views 分别为作品点赞数与播放量，使用非负整数。未知项省略，不得虚构，不要把账号总赞数、评论数或帖文曝光当作视频指标。无可靠结果时返回 []。',
   ].join('\n')
 }

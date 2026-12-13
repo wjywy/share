@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowUpRight, Check, X } from 'lucide-react'
 import { siTiktok, siXiaohongshu, siX } from 'simple-icons'
 import { type Clip, type Platform } from './domain'
@@ -23,15 +23,53 @@ export function PlatformName({ name }: { name: Platform }) {
   )
 }
 export function Cover({ clip }: { clip: Clip }) {
+  const [failed, setFailed] = useState('')
+  const [portrait, setPortrait] = useState('')
+  const src = clip.coverVersion ? `./api/clips/${clip.id}/cover/${clip.coverVersion}` : ''
+  if (!src || failed === src) {
+    const status = src
+      ? '封面加载失败'
+      : clip.coverKind === 'pending'
+        ? '封面待重试'
+        : clip.coverKind === 'insufficient'
+          ? '缺少画面描述'
+          : clip.coverKind === 'offline'
+            ? '暂无封面'
+            : '封面制作中'
+    return (
+      <span className={s.art} data-empty="true">
+        {status}
+      </span>
+    )
+  }
+  const generated = clip.coverKind !== 'original'
+  const caption = generated ? '根据作品资料生成的示意封面' : '原视频封面'
   return (
-    <img
-      className={s.art}
-      width="508"
-      height="336"
-      src={'./art/' + clip.art + '.webp'}
-      alt=""
-      loading="lazy"
-    />
+    <>
+      <span
+        className={s.art}
+        data-portrait={portrait === src}
+        style={portrait === src ? { backgroundImage: `url("${src}")` } : undefined}
+      >
+        <img
+          width="800"
+          height="500"
+          src={src}
+          alt=""
+          title={caption}
+          loading="lazy"
+          onLoad={({ currentTarget: img }) => {
+            if (img.naturalWidth / img.naturalHeight < 1.2) setPortrait(src)
+          }}
+          onError={() => setFailed(src)}
+        />
+      </span>
+      {generated && (
+        <span className={s.generatedPoster} title={caption}>
+          AI 配图
+        </span>
+      )}
+    </>
   )
 }
 export function External({

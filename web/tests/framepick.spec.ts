@@ -32,10 +32,21 @@ test('independent art, original destinations, combined tags, sort and deep link'
     }),
   )
   expect(new Set(media.map((m) => m.src)).size).toBe(32)
+  await cards.locator('img').evaluateAll((images) =>
+    Promise.all(
+      images.map((el) => {
+        const img = el as HTMLImageElement
+        img.loading = 'eager'
+        return img.decode()
+      }),
+    ),
+  )
+  await expect(cards.locator('img[title="原视频封面"]')).toHaveCount(9)
+  await expect(cards.locator('img[title="根据作品资料生成的示意封面"]')).toHaveCount(23)
   for (const m of media) {
     expect(m.target).toBe('_blank')
     expect(m.rel).toContain('noreferrer')
-    expect(m.src).toMatch(/^\.\/art\//)
+    expect(m.src).toMatch(/^\.\/api\/clips\/[a-f0-9]{20}\/cover\/[a-f0-9]{20}$/)
     expect(new URL(m.url).protocol).toBe('https:')
   }
   await button(page, '筛选').click()

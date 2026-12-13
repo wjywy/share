@@ -94,6 +94,13 @@ func (a *app) library(w http.ResponseWriter, r *http.Request) {
 		fail(w, 500, "无法读取内容")
 		return
 	}
+	if !a.autoPosters() {
+		for i, c := range items {
+			if c.CoverKind == "" {
+				items[i].CoverKind = "offline"
+			}
+		}
+	}
 	if !a.autoCovers() {
 		for i, x := range entries {
 			if x.Kind == "app" && x.CoverKind == "" {
@@ -101,7 +108,7 @@ func (a *app) library(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 	}
-	respond(w, 200, map[string]any{"clips": items, "categories": categories, "resources": entries, "appCategories": appCats, "contentCategories": contentCats, "remote": a.host != "", "cloud": a.secret != "", "autoCovers": a.autoCovers()})
+	respond(w, 200, map[string]any{"clips": items, "categories": categories, "resources": entries, "appCategories": appCats, "contentCategories": contentCats, "remote": a.host != "", "cloud": a.secret != "", "autoCovers": a.autoCovers(), "videoCovers": a.autoPosters()})
 }
 func (a *app) create(w http.ResponseWriter, r *http.Request) {
 	var items []Clip
@@ -292,6 +299,7 @@ func (a *app) handler(static string) http.Handler {
 	mux.HandleFunc("GET /api/candidates", a.candidates)
 	mux.HandleFunc("DELETE /api/candidates/{id}", a.dismiss)
 	mux.HandleFunc("POST /api/preview", a.preview)
+	mux.HandleFunc("GET /api/clips/{id}/cover/{version}", a.poster)
 	mux.HandleFunc("POST /api/clips", a.create)
 	mux.HandleFunc("PUT /api/clips/{id}", a.update)
 	mux.HandleFunc("PUT /api/clips/{id}/saved", a.save)
@@ -398,6 +406,7 @@ func main() {
 	}
 	go a.schedule(ctx)
 	go a.runCovers(ctx)
+	go a.runPosters(ctx)
 	go func() {
 		<-ctx.Done()
 		end, cancel := context.WithTimeout(context.Background(), 6*time.Second)

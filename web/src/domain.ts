@@ -34,7 +34,9 @@ export interface Clip {
   platform: Platform
   category: string
   tags: string[]
-  art: string
+  subject?: string
+  coverKind?: 'original' | 'generated' | 'illustration' | 'pending' | 'insufficient' | 'offline'
+  coverVersion?: string
   likes?: number
   views?: number
   published?: string
@@ -65,6 +67,7 @@ export interface Library {
   appCategories: string[]
   contentCategories: string[]
   autoCovers?: boolean
+  videoCovers?: boolean
   remote: boolean
   cloud: boolean
   clips: Clip[]
