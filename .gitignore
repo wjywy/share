@@ -1,0 +1,17 @@
+.tools/
+.checks/
+.data/
+.env
+*.log
+*.db*
+.DS_Store
+node_modules/
+dist/
+test-results/
+playwright-report/
+server/framepick
+.env.*
+!.env.example
+*.key
+*.pem
+*.tar.gz

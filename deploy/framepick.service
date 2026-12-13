@@ -1,0 +1,38 @@
+[Unit]
+Description=Framepick AI catalog
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=admin
+WorkingDirectory=/home/admin/framepick/current
+ExecStart=/home/admin/framepick/current/framepick
+Environment=PORT=8787
+Environment=PUBLIC_HOST=a2a-platform.com
+Environment=COOKIE_PATH=/tool/share/
+Environment=STATIC_DIR=./web
+Environment=DB_FILE=/home/admin/framepick/data/framepick.db
+Environment=DEEPSEEK_API_KEY_FILE=/home/admin/framepick/private/deepseek.key
+Environment=DAILY_AT=08:00
+Environment=AI_DAILY_LIMIT=300
+Environment=GOMEMLIMIT=65MiB
+Environment=GOMAXPROCS=2
+Restart=on-failure
+RestartSec=6
+TimeoutStopSec=15
+UMask=0077
+PrivateTmp=true
+PrivateDevices=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/home/admin/framepick/data
+InaccessiblePaths=-/home/admin/.ssh -/home/admin/caddy -/var/run/docker.sock
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

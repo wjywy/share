@@ -1,0 +1,134 @@
+{
+  "vivideo.ai": {
+    "logo": "vivideo.ai.svg",
+    "art": "cinema"
+  },
+  "pippit.ai": {
+    "logo": "pippit.ai.ico",
+    "art": "dance"
+  },
+  "runwayml.com": {
+    "logo": "runwayml.com.png",
+    "art": "wave"
+  },
+  "gamma.app": {
+    "logo": "gamma.app.png",
+    "art": "market"
+  },
+  "elevenlabs.io": {
+    "logo": "elevenlabs.io.png",
+    "art": "sound"
+  },
+  "cursor.com": {
+    "logo": "cursor.com.png",
+    "art": "laptop"
+  },
+  "lovable.dev": {
+    "logo": "lovable.dev.png",
+    "art": "gem"
+  },
+  "perplexity.ai": {
+    "logo": "perplexity.ai.ico",
+    "art": "network"
+  },
+  "suno.com": {
+    "logo": "suno.com.png",
+    "art": "synth"
+  },
+  "v0.app": {
+    "logo": "v0.app.png",
+    "art": "star"
+  },
+  "recraft.ai": {
+    "logo": "recraft.ai.png",
+    "art": "rings"
+  },
+  "ideogram.ai": {
+    "logo": "ideogram.ai.png",
+    "art": "village"
+  },
+  "photoroom.com": {
+    "logo": "photoroom.com.png",
+    "art": "case"
+  },
+  "krea.ai": {
+    "logo": "krea.ai.png",
+    "art": "coral"
+  },
+  "heygen.com": {
+    "logo": "heygen.com.ico",
+    "art": "float"
+  },
+  "descript.com": {
+    "logo": "descript.com.png",
+    "art": "scan"
+  },
+  "udio.com": {
+    "logo": "udio.com.ico",
+    "art": "music"
+  },
+  "napkin.ai": {
+    "logo": "napkin.ai.png",
+    "art": "chart"
+  },
+  "bolt.new": {
+    "logo": "bolt.new.png",
+    "art": "game"
+  },
+  "relume.io": {
+    "logo": "relume.io.png",
+    "art": "interface"
+  },
+  "consensus.app": {
+    "logo": "consensus.app.png",
+    "art": "bias"
+  },
+  "elicit.com": {
+    "logo": "elicit.com.png",
+    "art": "math"
+  },
+  "notion.com": {
+    "logo": "notion.com.png",
+    "art": "ebook"
+  },
+  "make.com": {
+    "logo": "make.com.png",
+    "art": "traffic"
+  },
+  "taskade.com": {
+    "logo": "taskade.com.png",
+    "art": "cloud"
+  },
+  "otter.ai": {
+    "logo": "otter.ai.png",
+    "art": "river"
+  },
+  "dify.ai": {
+    "logo": "dify.ai.svg",
+    "art": "motion"
+  },
+  "kimi.com": {
+    "logo": "kimi.com.png",
+    "art": "bulb"
+  },
+  "doubao.com": {
+    "logo": "doubao.com.png",
+    "art": "cat"
+  },
+  "jimeng.jianying.com": {
+    "logo": "jimeng.jianying.com.ico",
+    "art": "myth"
+  },
+  "ima.qq.com": {
+    "logo": "ima.qq.com.svg",
+    "art": "study"
+  },
+  "aminer.cn": {
+    "logo": "aminer.cn.ico",
+    "art": "earth"
+  },
+  "islide.cc": {
+    "logo": "islide.cc.ico",
+    "art": "choice"
+  }
+}

@@ -1,0 +1,652 @@
+[
+  {
+    "art": "goldfish",
+    "evidenceUrl": "https://www.macaudata.mo/showbook?bno=j770002",
+    "title": "金鱼游进了上班族的梦里",
+    "category": "剧情短片",
+    "tags": [
+      "超现实",
+      "寓言",
+      "意象叙事"
+    ],
+    "url": "https://xhslink.com/o/1SogVXcTMHr",
+    "ai": {
+      "method": "视频生成",
+      "basis": "制作记录",
+      "detail": "《南方传媒学刊》将《金鱼》列为 AI 短片案例，记录了创作者用 AI 参与摄影和美术设计的方式。"
+    },
+    "idea": "夜班电梯里的一片海",
+    "method": "用同一条水平线连接两个空间。先让日常物体出现一点异常，再逐渐放大，最后通过留白把故事交还给观众。"
+  },
+  {
+    "art": "star",
+    "title": "用一句提示词，做一支动效短片",
+    "category": "设计动效",
+    "tags": [
+      "Vibe Coding",
+      "Remotion",
+      "几何动效",
+      "Claude Code"
+    ],
+    "url": "https://x.com/Remotion/status/2013626968386765291",
+    "ai": {
+      "method": "代码动画",
+      "basis": "作者声明",
+      "detail": "Remotion 官方帖说明，这段动画由 Claude Code 按提示词生成。"
+    },
+    "idea": "一款灵感工具的开场动画",
+    "method": "把输入、运算和结果各抽象成一种几何图形，用一个运动中的锚点串起三幕，在最后一拍组合成产品符号。",
+    "published": "2026-01-20"
+  },
+  {
+    "art": "skate",
+    "title": "冰面上的奇想舞会",
+    "category": "音乐舞蹈",
+    "tags": [
+      "舞蹈",
+      "Veo",
+      "Midjourney",
+      "Suno",
+      "节奏卡点"
+    ],
+    "url": "https://www.tiktok.com/@kelly_boesch_ai_art/video/7578154905647467806",
+    "ai": {
+      "method": "图生视频",
+      "basis": "作者声明",
+      "detail": "作者列出了制作流程，用 Midjourney 生成图像，Veo 3 制作动画，Suno 创作配乐。"
+    },
+    "idea": "春天第一场雨里的双人舞",
+    "method": "先定好主角服装和场景的色彩关系。用一条弧线串起滑入、旋转和停顿，沿上一镜脚尖的方向接下一镜。",
+    "views": 768400,
+    "likes": 34650,
+    "metricSource": "Urlebird 公开页快照"
+  },
+  {
+    "art": "myth",
+    "title": "用 AI 讲述山海经里的异兽",
+    "category": "剧情短片",
+    "tags": [
+      "东方奇幻",
+      "国风",
+      "叙事"
+    ],
+    "url": "https://www.douyin.com/video/7414441916886011172",
+    "ai": {
+      "method": "视频生成",
+      "basis": "作者声明",
+      "detail": "作者在作品说明中明确标注为自制 AI 故事片与 AI 动画。"
+    },
+    "idea": "山谷里第一朵会移动的云",
+    "method": "从一片叶子的摇动开始，逐步拉远到山峦。让主角先以影子出现，最后再露出轮廓，保留尺度反差。",
+    "published": "2024-09-14",
+    "likes": 220000,
+    "metricSource": "抖音公开页快照"
+  },
+  {
+    "art": "case",
+    "title": "手机壳的转轴，如何成为主角",
+    "category": "创意广告",
+    "tags": [
+      "产品展示",
+      "微距",
+      "商业广告"
+    ],
+    "url": "https://www.douyin.com/video/7693057532213950377",
+    "ai": {
+      "method": "视频生成",
+      "basis": "作者声明",
+      "detail": "作者说明这支手机壳广告的所有画面均由 AI 生成，并介绍了分镜与镜头过渡的尝试。"
+    },
+    "idea": "一盏可以折进口袋的台灯",
+    "method": "把产品最小的活动零件放大，用圆心锁定相邻镜头。展开时改变灯光方向，最后用全景说明用途。",
+    "published": "2026-10-05"
+  },
+  {
+    "art": "music",
+    "title": "从一根琴弦讲到十二平均律",
+    "category": "知识科普",
+    "tags": [
+      "Vibe Coding",
+      "音乐",
+      "数学",
+      "可视化",
+      "Claude"
+    ],
+    "url": "https://www.douyin.com/video/7691873447990966969",
+    "ai": {
+      "method": "代码动画",
+      "basis": "作者声明",
+      "detail": "作者说明整片由 Opus 写代码绘制，乐器与计算工具都以代码生成。"
+    },
+    "idea": "一排长短不同的水杯如何演奏",
+    "method": "把声音变化和长度变化绑定在一起。先听两个例子再给图，逐个叠加后撤掉标注，让观众凭听觉做一次判断。",
+    "published": "2026-10-02",
+    "likes": 54000,
+    "metricSource": "抖音公开页快照"
+  },
+  {
+    "art": "pup",
+    "title": "吉娃娃的家庭喜剧",
+    "category": "剧情短片",
+    "tags": [
+      "萌宠",
+      "轻喜剧",
+      "反转"
+    ],
+    "url": "https://www.tiktok.com/@the.giggles.and.w/video/7637300505663835423",
+    "ai": {
+      "method": "视频生成",
+      "basis": "作者声明",
+      "detail": "作者在视频说明中披露，这段宠物喜剧由 AI 创作，再经过人工剪辑。"
+    },
+    "idea": "小狗第一次当咖啡师",
+    "method": "从角色眼神交代企图，让动作和道具的体积产生反差。重复两次失败后，切到旁观者的反应再揭开结果。",
+    "views": 23070000,
+    "likes": 932180,
+    "metricSource": "Urlebird 公开页快照"
+  },
+  {
+    "art": "interface",
+    "title": "让产品发布片自己改一版",
+    "category": "创意广告",
+    "tags": [
+      "Vibe Coding",
+      "HyperFrames",
+      "产品演示",
+      "Claude"
+    ],
+    "url": "https://x.com/kaolti/status/2103481296018092204",
+    "ai": {
+      "method": "代码动画",
+      "basis": "作者声明",
+      "detail": "作者披露用 Opus 和 HyperFrames 根据两轮提示生成产品发布视频。"
+    },
+    "idea": "专注计时器的十秒发布片",
+    "method": "跳过功能清单，先把一项操作演示完整。第二轮只调整停顿与留白，让最后一帧能独立说明核心价值。",
+    "published": "2026-09-25"
+  },
+  {
+    "art": "hill",
+    "title": "从城市公园走到云海",
+    "category": "旅行风光",
+    "tags": [
+      "Seedance",
+      "旅行转场",
+      "MV"
+    ],
+    "url": "https://www.douyin.com/video/7680410677080575273",
+    "ai": {
+      "method": "视频生成",
+      "basis": "作者声明",
+      "detail": "作者说明这支旅行音乐短片使用 Seedance 生成，重点测试人物一致性和镜头运动。"
+    },
+    "idea": "从清晨码头走进雾中小岛",
+    "method": "把主角在画面中所占的比例固定下来，用同一迈步动作切换地点。每次转场只改变一个空间层次。",
+    "published": "2026-09-01"
+  },
+  {
+    "art": "gem",
+    "title": "捏碎一颗会发光的宝石",
+    "category": "生活美食",
+    "tags": [
+      "ASMR",
+      "解压",
+      "材质实验"
+    ],
+    "url": "https://www.douyin.com/video/7717313712168037238",
+    "ai": {
+      "method": "视频生成",
+      "basis": "作者声明",
+      "detail": "作品说明标明捏宝石的画面是 AI 生成视频，并说明没有实拍。"
+    },
+    "idea": "一块会融化的水晶吐司",
+    "method": "用近景先交代硬质反光。受压时让材质缓慢下陷，裂纹亮起的瞬间加入细小脆响，再让形态回弹。",
+    "published": "2026-12-09"
+  },
+  {
+    "art": "traffic",
+    "title": "没有事故，为什么还会堵车",
+    "category": "知识科普",
+    "tags": [
+      "Vibe Coding",
+      "生活常识",
+      "交通流",
+      "Claude"
+    ],
+    "url": "https://www.douyin.com/video/7691632090156109107",
+    "ai": {
+      "method": "代码动画",
+      "basis": "作者声明",
+      "detail": "作者在视频说明里声明由 Opus 制作这部 Vibe 知识动画。"
+    },
+    "idea": "超市排队时哪条队伍更快",
+    "method": "让一列圆点按固定间距移动，改变其中一项条件，保持镜头不动，让观众直接观察变化如何传递。",
+    "published": "2026-10-01",
+    "likes": 34000,
+    "metricSource": "抖音公开页快照"
+  },
+  {
+    "art": "kiln",
+    "evidenceUrl": "https://www.macaudata.mo/showbook?bno=j770002",
+    "title": "从一团火看器物的诞生",
+    "category": "剧情短片",
+    "tags": [
+      "文化叙事",
+      "Midjourney",
+      "可灵"
+    ],
+    "url": "https://xhslink.com/o/95dT2ViaMyX",
+    "ai": {
+      "method": "视频生成",
+      "basis": "制作记录",
+      "detail": "《南方传媒学刊》记录了 AI 短片《火源器语》的制作过程，工具包括 Midjourney 和可灵。"
+    },
+    "idea": "从一粒沙追溯玻璃的旅程",
+    "method": "让同一种颜色穿过不同材质。用一次明暗变化跨越时间，每个阶段都保留最初物件的一处形态。"
+  },
+  {
+    "art": "village",
+    "title": "一座虚构小镇的日常",
+    "category": "剧情短片",
+    "tags": [
+      "Midjourney",
+      "微缩景观",
+      "超现实"
+    ],
+    "url": "https://www.tiktok.com/@kelly_boesch_ai_art/video/7545471395908832543",
+    "ai": {
+      "method": "图生视频",
+      "basis": "作者声明",
+      "detail": "作者说明小镇图片和动画均由 Midjourney 制作。"
+    },
+    "idea": "会趁人睡着搬家的路灯",
+    "method": "先用全景建立小镇的尺度，再接连展示三处不起眼的异常。最后回到原来的机位，让被改变的细节自己说话。",
+    "views": 23000,
+    "likes": 2030,
+    "metricSource": "Urlebird 公开页快照"
+  },
+  {
+    "art": "chart",
+    "title": "用数据看懂代码视频为什么走红",
+    "category": "知识科普",
+    "tags": [
+      "Vibe Coding",
+      "IT 知识",
+      "数据可视化",
+      "Claude"
+    ],
+    "url": "https://www.douyin.com/video/7693124776956529935",
+    "ai": {
+      "method": "代码动画",
+      "basis": "作者声明",
+      "detail": "作者声明用 Claude Opus 纯代码生成整条视频，分析这类作品的样本数据。"
+    },
+    "idea": "一周内城市的共享单车去了哪里",
+    "method": "按问题而非图表类型分镜。先呈现总体分布，再只突出一处异常，最后放回全景，保留来源和统计范围。",
+    "published": "2026-10-05"
+  },
+  {
+    "art": "synth",
+    "title": "让纹样跟着旋律动起来",
+    "category": "音乐舞蹈",
+    "tags": [
+      "Suno",
+      "Veo",
+      "Midjourney",
+      "音乐视频"
+    ],
+    "url": "https://www.tiktok.com/@kelly_boesch_ai_art/video/7570353439473929502",
+    "ai": {
+      "method": "音乐生成",
+      "basis": "作者声明",
+      "detail": "作者列明画面由 Midjourney 生成，用 Veo 3 做动画，配乐由 Suno 创作。"
+    },
+    "idea": "用城市夜行的节拍写一段副歌",
+    "method": "先生成两小节情绪明确的原创旋律，保留固定低音脉冲。每次副歌出现增加一层声部，最后回到最初的单音。",
+    "views": 123700,
+    "likes": 7390,
+    "metricSource": "Urlebird 公开页快照"
+  },
+  {
+    "art": "math",
+    "title": "两颗球同时出发，哪一颗先到",
+    "category": "知识科普",
+    "tags": [
+      "Vibe Coding",
+      "数学",
+      "可视化",
+      "Claude"
+    ],
+    "url": "https://www.douyin.com/video/7692271634719214898",
+    "ai": {
+      "method": "代码动画",
+      "basis": "作者声明",
+      "detail": "作者说明轨道与小球的画面由 Claude 编写代码计算并渲染。"
+    },
+    "idea": "同样的绳长，哪种摆法围得更大",
+    "method": "固定起点和终点，展示两个对照方案。在运动前留一秒给观众预测，结束后用同一坐标系回放差异。",
+    "published": "2026-10-03"
+  },
+  {
+    "art": "forest",
+    "title": "从云端俯冲进一座森林",
+    "category": "旅行风光",
+    "tags": [
+      "奇幻风景",
+      "运镜",
+      "长镜头"
+    ],
+    "url": "https://www.douyin.com/video/7688345224388676915",
+    "ai": {
+      "method": "视频生成",
+      "basis": "作者声明",
+      "detail": "作者将作品定义为 AI 影像实验，明确披露使用多模型生成、AI 辅助剪辑和人工调整。"
+    },
+    "idea": "从海岸灯塔一路进入潮池",
+    "method": "按照高度切分场景。俯冲时保留一个对准的锚点，穿过遮挡后速度放缓，让微小景物填满画面。",
+    "published": "2026-09-22"
+  },
+  {
+    "art": "rings",
+    "title": "让一个形状串起整支产品动画",
+    "category": "设计动效",
+    "tags": [
+      "Vibe Coding",
+      "几何动效",
+      "生成艺术",
+      "Claude"
+    ],
+    "url": "https://x.com/verbove/status/2103483957266268381",
+    "ai": {
+      "method": "代码动画",
+      "basis": "作者声明",
+      "detail": "作者说明使用 Opus 生成整支代码动画，通过形状变化讲解产品。"
+    },
+    "idea": "一个圆点串起三种天气",
+    "method": "每次变形保留外轮廓上的同一个点，下一幕从这个点展开。每四拍更换一种功能，结束时拼回最初的形状。",
+    "published": "2026-09-25"
+  },
+  {
+    "art": "cat",
+    "title": "橘猫进厨房之后",
+    "category": "生活美食",
+    "tags": [
+      "萌宠",
+      "创意料理",
+      "轻喜剧"
+    ],
+    "url": "https://www.douyin.com/video/7475489194622684476",
+    "ai": {
+      "method": "视频生成",
+      "basis": "作者声明",
+      "detail": "作者说明将两只猫用 AI 生成视频，构思了猫咪做饭的情节。"
+    },
+    "idea": "一只松鼠准备野餐",
+    "method": "固定台面与角色手部的位置，分别生成取物、准备、摆盘三个短动作。通过相同道具接镜，最后给一秒反应。",
+    "published": "2025-02-26"
+  },
+  {
+    "art": "choice",
+    "title": "继续还是放弃？动画讲沉没成本",
+    "category": "知识科普",
+    "tags": [
+      "Vibe Coding",
+      "生活常识",
+      "Remotion",
+      "心理学"
+    ],
+    "url": "https://www.douyin.com/video/7694605615242623593",
+    "ai": {
+      "method": "代码动画",
+      "basis": "作者声明",
+      "detail": "作者明确写明用 Vibe Coding 制作知识动画，列出 Remotion 和 Opus。"
+    },
+    "idea": "排队等了半小时，还要不要继续等",
+    "method": "让一个选择分成两条路径，用相同长度的时间轴比较下一步的代价。淡化已经过去的部分，最后回到选择点。",
+    "published": "2026-10-09"
+  },
+  {
+    "art": "earth",
+    "title": "从太空看地球的蓝色边缘",
+    "category": "旅行风光",
+    "tags": [
+      "可灵",
+      "Midjourney",
+      "太空",
+      "虚拟旅行"
+    ],
+    "url": "https://www.tiktok.com/@predmet_ai/video/7541471661820808466",
+    "ai": {
+      "method": "视频生成",
+      "basis": "作者声明",
+      "detail": "作者称为 AI 生成的卫星视角视频，列举 Midjourney、After Effects 和 Kling AI。"
+    },
+    "idea": "月球轨道上的第一缕晨光",
+    "method": "让一条连续的弧线作为视觉锚点。先揭开地表纹理，再降低前景速度，以一束缓慢移动的光结束。",
+    "views": 131600,
+    "likes": 1530,
+    "metricSource": "Urlebird 公开页快照"
+  },
+  {
+    "art": "network",
+    "title": "把大模型的发展画成星座",
+    "category": "知识科普",
+    "tags": [
+      "Vibe Coding",
+      "IT 知识",
+      "Remotion",
+      "Claude Code",
+      "Codex"
+    ],
+    "url": "https://www.douyin.com/video/7690526533916004089",
+    "ai": {
+      "method": "代码动画",
+      "basis": "作者声明",
+      "detail": "作者说明由 Claude Code 编写 React 动画、Remotion 渲染，另有 Codex 生成的插画。"
+    },
+    "idea": "网页从纯文本到交互应用",
+    "method": "用节点按时间逐一出现，每段只新增一种交互。将前一幕的中心节点放大作为下一幕起点，最后缩回完整时间线。",
+    "published": "2026-09-28"
+  },
+  {
+    "art": "clay",
+    "evidenceUrl": "https://club.lenovo.com.cn/thread-9445249-1-1.html",
+    "title": "宠物的梦境，醒来后还在",
+    "category": "剧情短片",
+    "tags": [
+      "萌宠",
+      "梦境",
+      "拍我AI"
+    ],
+    "url": "https://xhslink.com/o/7RcWuLn24hR",
+    "ai": {
+      "method": "视频生成",
+      "basis": "制作记录",
+      "detail": "联想 AIGC 创作大赛收录这支梦境短片，并列出 AIGC 导演与拍我 AI 技术支持。"
+    },
+    "idea": "一只小猫梦见的玩具工厂",
+    "method": "入睡前给一个日常物件特写，梦里让它改变材质与尺度。醒来后保留一处不可能出现的痕迹。"
+  },
+  {
+    "art": "dance",
+    "title": "一支用手势收尾的节奏舞",
+    "category": "音乐舞蹈",
+    "tags": [
+      "舞蹈",
+      "节奏卡点",
+      "手势"
+    ],
+    "url": "https://www.douyin.com/video/7714956770485095715",
+    "ai": {
+      "method": "视频生成",
+      "basis": "作者声明",
+      "detail": "作者在舞蹈作品标题中说明视频由 AI 生成，并标注结尾手势。"
+    },
+    "idea": "三个招呼手势组成的八拍舞",
+    "method": "第一拍给出清楚的轮廓，第二轮加入肩部动作。相邻镜头用手势最高点连接，末拍停在能读懂的动作上。",
+    "published": "2026-12-03"
+  },
+  {
+    "art": "bulb",
+    "title": "一根木棍怎样量出地球的大小",
+    "category": "知识科普",
+    "tags": [
+      "Vibe Coding",
+      "生活常识",
+      "科学史",
+      "数学",
+      "Claude"
+    ],
+    "url": "https://www.douyin.com/video/7689182368884717169",
+    "ai": {
+      "method": "代码动画",
+      "basis": "作者声明",
+      "detail": "作者说明片中的画面、转场和手绘动画都由 Claude 编写代码完成。"
+    },
+    "idea": "怎样用影子估算一棵树的高度",
+    "method": "从身边的参照物入手，固定光线角度。让影子变成图解里的辅助线，最后把测量结果叠回实景。",
+    "published": "2026-09-25"
+  },
+  {
+    "art": "river",
+    "title": "亚马孙河面下的神秘来客",
+    "category": "剧情短片",
+    "tags": [
+      "悬念",
+      "自然奇观",
+      "虚构影像"
+    ],
+    "url": "https://www.tiktok.com/@nature.love636/video/7623754507536567574",
+    "ai": {
+      "method": "视频生成",
+      "basis": "作者声明",
+      "detail": "作者在说明中明确标注河面下的巨大生物为 AI 生成的虚构娱乐影像。"
+    },
+    "idea": "湖面下漂过一片会发光的云",
+    "method": "先保持水面平静，再让一圈涟漪逆向扩散。只在末尾显露局部轮廓，并标记为虚构影像。",
+    "views": 1100000,
+    "likes": 10400,
+    "metricSource": "Urlebird 公开页快照"
+  },
+  {
+    "art": "motion",
+    "title": "十五秒的动效作品集",
+    "category": "设计动效",
+    "tags": [
+      "Vibe Coding",
+      "动态排版",
+      "Claude"
+    ],
+    "url": "https://x.com/stephanlivera/status/2103315922098470926",
+    "ai": {
+      "method": "代码动画",
+      "basis": "作者声明",
+      "detail": "发布者展示了要求 Opus 生成这支十五秒动效作品集的具体提示词。"
+    },
+    "idea": "一个工作室的三种视觉节奏",
+    "method": "让相同图形依次展示弹性、延迟与错位。保持镜头固定，以不同的运动曲线区分三段节奏。",
+    "published": "2026-09-25"
+  },
+  {
+    "art": "laptop",
+    "title": "一个长镜头串起人工智能简史",
+    "category": "知识科普",
+    "tags": [
+      "Vibe Coding",
+      "IT 知识",
+      "一镜到底",
+      "Claude"
+    ],
+    "url": "https://www.douyin.com/video/7690160210039622946",
+    "ai": {
+      "method": "代码动画",
+      "basis": "作者声明",
+      "detail": "作者说明使用 Opus 编写代码来实时渲染画面，经多轮迭代完成短片。"
+    },
+    "idea": "从拨号上网到移动互联网",
+    "method": "把时间轴做成一条连续的空间路径。视点每次穿过一个界面，都会在下一段演化成新的输入设备。",
+    "published": "2026-09-27"
+  },
+  {
+    "art": "breakfast",
+    "title": "让食物模特走上虚拟秀场",
+    "category": "生活美食",
+    "tags": [
+      "虚拟角色",
+      "创意美食",
+      "即梦"
+    ],
+    "url": "https://www.douyin.com/video/7503486733586877707",
+    "ai": {
+      "method": "视频生成",
+      "basis": "作者声明",
+      "detail": "作者声明走秀的食物模特由 AI 生成，画面使用数字形象表演。"
+    },
+    "idea": "让四季水果办一场时装秀",
+    "method": "围绕食物的纹理与颜色生成服装，每位角色走相同路线。用脚步落点接镜，在队列合影时统一光源。",
+    "published": "2025-05-12",
+    "likes": 52000,
+    "metricSource": "抖音公开页快照"
+  },
+  {
+    "art": "coral",
+    "title": "把双螺旋变成三维课堂",
+    "category": "知识科普",
+    "tags": [
+      "Vibe Coding",
+      "Blender",
+      "三维动画",
+      "Claude"
+    ],
+    "url": "https://www.douyin.com/video/7693992883740790043",
+    "ai": {
+      "method": "代码动画",
+      "basis": "作者声明",
+      "detail": "作者说明由 Claude 编写全片代码，使用 Blender 渲染三维图形，并以代码合成配乐。"
+    },
+    "idea": "从一片树叶看分形的生长",
+    "method": "从两条简单曲线开始，用不同颜色标明两类元素。旋转镜头展示深度，再放大一个局部观察重复关系。",
+    "published": "2026-10-08"
+  },
+  {
+    "art": "wave",
+    "title": "冬天的海边，赴一场约会",
+    "category": "旅行风光",
+    "tags": [
+      "海边",
+      "氛围短片",
+      "冬日"
+    ],
+    "url": "https://www.douyin.com/video/7717635483518364850",
+    "ai": {
+      "method": "视频生成",
+      "basis": "作者声明",
+      "detail": "作者在冬日海边作品中注明使用 AI 生成，作为娱乐影像。"
+    },
+    "idea": "一封来自秋天湖畔的明信片",
+    "method": "让远处的色温逐渐降低，保留近景中的一个暖色物件。用同一方向的风把三个不同景别连接起来。",
+    "published": "2026-12-10"
+  },
+  {
+    "art": "game",
+    "title": "把童谣的节拍变成舞步",
+    "category": "音乐舞蹈",
+    "tags": [
+      "Suno",
+      "Animon",
+      "节奏卡点",
+      "动画"
+    ],
+    "url": "https://www.tiktok.com/@bouncybaby6/video/7538509614384499976",
+    "ai": {
+      "method": "图生视频",
+      "basis": "作者声明",
+      "detail": "作者列明音乐由 Suno 生成，动画使用 Animon AI 制作，舞台与服装也采用 AI 美术。"
+    },
+    "idea": "彩色积木排成一支小乐队",
+    "method": "给每种颜色分配一个音和一次跳跃。先让积木轮流登场，再按同一个节拍交替动作，最后组合成稳定的图案。",
+    "views": 11500000,
+    "likes": 100600,
+    "metricSource": "Urlebird 公开页快照"
+  }
+]

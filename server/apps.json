@@ -1,0 +1,351 @@
+[
+  {
+    "kind": "app",
+    "title": "Recraft",
+    "url": "https://www.recraft.ai",
+    "category": "图像设计",
+    "description": "用文字描述设计需求，生成插画、图标和品牌视觉素材。",
+    "tags": [
+      "矢量图",
+      "插画",
+      "品牌设计"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "Ideogram",
+    "url": "https://ideogram.ai",
+    "category": "图像设计",
+    "description": "输入图案和需要展示的文字，生成海报或标志草稿。",
+    "tags": [
+      "文字排版",
+      "海报",
+      "标志"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "Photoroom",
+    "url": "https://www.photoroom.com",
+    "category": "图像设计",
+    "description": "上传商品照片，分离主体并生成适合电商展示的场景。",
+    "tags": [
+      "商品摄影",
+      "换背景",
+      "抠图"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "Krea",
+    "url": "https://www.krea.ai",
+    "category": "图像设计",
+    "description": "用文字或图片探索不同视觉风格，生成图像和短视频。",
+    "tags": [
+      "图像生成",
+      "风格探索"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "HeyGen",
+    "url": "https://www.heygen.com",
+    "category": "视频创作",
+    "description": "输入讲稿，选择数字人和声音，生成带口播的视频。",
+    "tags": [
+      "数字人",
+      "口播"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "Descript",
+    "url": "https://www.descript.com",
+    "category": "视频创作",
+    "description": "把录音或视频转成文字，通过修改转写稿编辑对应的音视频片段。",
+    "tags": [
+      "转写",
+      "视频剪辑",
+      "播客"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "Udio",
+    "url": "https://www.udio.com",
+    "category": "音乐音频",
+    "description": "描述曲风和想表达的情绪，生成可试听的音乐片段。",
+    "tags": [
+      "作曲",
+      "歌曲创作"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "Napkin AI",
+    "url": "https://www.napkin.ai",
+    "category": "写作办公",
+    "description": "粘贴一段说明文字，提取其中的关系，生成适合演示的图示。",
+    "tags": [
+      "信息图",
+      "流程图",
+      "演示文稿"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "Bolt",
+    "url": "https://bolt.new",
+    "category": "编程开发",
+    "description": "在浏览器里描述想做的网站或应用，生成可以预览和调整的原型。",
+    "tags": [
+      "网页开发",
+      "原型设计"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "Relume",
+    "url": "https://www.relume.io",
+    "category": "图像设计",
+    "description": "描述网站的受众和目的，生成营销网站的页面结构与线框图。",
+    "tags": [
+      "网站设计",
+      "线框图"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "Consensus",
+    "url": "https://consensus.app",
+    "category": "搜索研究",
+    "description": "输入研究问题，查找相关论文，查看研究结论与出处。",
+    "tags": [
+      "学术搜索",
+      "论文阅读"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "Elicit",
+    "url": "https://elicit.com",
+    "category": "搜索研究",
+    "description": "围绕研究问题检索论文，筛选文献并提取可比较的研究信息。",
+    "tags": [
+      "文献综述",
+      "数据提取"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "Notion AI",
+    "url": "https://www.notion.com/product/ai",
+    "category": "写作办公",
+    "description": "结合工作区的资料回答问题，整理会议笔记并起草文档。",
+    "tags": [
+      "知识库",
+      "会议纪要",
+      "写作"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "Make AI Agents",
+    "url": "https://www.make.com/en/ai-agents",
+    "category": "效率工具",
+    "description": "把模型接入可视化工作流，让智能体在多个应用间处理任务。",
+    "tags": [
+      "智能体",
+      "自动化"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "Taskade",
+    "url": "https://www.taskade.com",
+    "category": "效率工具",
+    "description": "描述团队要处理的任务，搭建带智能体和自动化步骤的工作空间。",
+    "tags": [
+      "项目管理",
+      "智能体"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "Otter",
+    "url": "https://otter.ai",
+    "category": "写作办公",
+    "description": "把会议语音转为带有发言记录的文字，整理要点和后续事项。",
+    "tags": [
+      "语音转写",
+      "会议纪要"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "Dify",
+    "url": "https://dify.ai",
+    "category": "编程开发",
+    "description": "连接模型、工具和知识库，通过可视化流程构建智能体应用。",
+    "tags": [
+      "工作流",
+      "智能体",
+      "知识库"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "Kimi",
+    "url": "https://www.kimi.com",
+    "category": "写作办公",
+    "description": "提交问题或文档，让助手梳理材料、归纳要点或起草内容。",
+    "tags": [
+      "文档阅读",
+      "摘要"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "豆包",
+    "url": "https://www.doubao.com",
+    "category": "效率工具",
+    "description": "用自然语言提问，获取问题解答、创意建议和文本草稿。",
+    "tags": [
+      "写作",
+      "问答"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "即梦 AI",
+    "url": "https://jimeng.jianying.com",
+    "category": "视频创作",
+    "description": "用文字描述画面或提供首尾帧，生成一段带运动的视频。",
+    "tags": [
+      "文生视频",
+      "图生视频",
+      "首尾帧"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "腾讯 ima",
+    "url": "https://ima.qq.com",
+    "category": "搜索研究",
+    "description": "将资料收进个人知识库，围绕已有材料提问和整理笔记。",
+    "tags": [
+      "知识库",
+      "问答"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "AMiner",
+    "url": "https://www.aminer.cn",
+    "category": "搜索研究",
+    "description": "输入课题或学者名称，检索相关论文并借助 AI 阅读文献。",
+    "tags": [
+      "学术搜索",
+      "文献追踪"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "iSlide",
+    "url": "https://www.islide.cc",
+    "category": "写作办公",
+    "description": "输入演示主题，生成幻灯片初稿，再调整内容和版式。",
+    "tags": [
+      "演示文稿",
+      "排版"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "Suno",
+    "url": "https://suno.com",
+    "category": "音乐音频",
+    "description": "输入主题、歌词或曲风，生成带人声或纯器乐的歌曲。",
+    "tags": [
+      "配乐",
+      "歌曲创作"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "v0",
+    "url": "https://v0.app",
+    "category": "编程开发",
+    "description": "用自然语言描述页面和交互，生成可迭代的 Web 应用。",
+    "tags": [
+      "前端",
+      "原型"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "Perplexity",
+    "url": "https://www.perplexity.ai",
+    "category": "搜索研究",
+    "description": "针对问题检索网页，整理带有来源链接的回答。",
+    "tags": [
+      "搜索",
+      "资料整理"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "Lovable",
+    "url": "https://lovable.dev",
+    "category": "编程开发",
+    "description": "通过对话搭建网站和应用，边预览边修改页面和功能。",
+    "tags": [
+      "建站",
+      "原型"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "Cursor",
+    "url": "https://cursor.com",
+    "category": "编程开发",
+    "description": "在项目上下文中理解代码、修改多个文件和协助排查问题。",
+    "tags": [
+      "代码",
+      "编程助手"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "ElevenLabs",
+    "url": "https://elevenlabs.io",
+    "category": "音乐音频",
+    "description": "将文字转成语音，为解说、播客或多语言视频制作配音。",
+    "tags": [
+      "配音",
+      "语音合成"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "Gamma",
+    "url": "https://gamma.app",
+    "category": "写作办公",
+    "description": "把想法或提纲组织成演示文稿、图文文档和网页。",
+    "tags": [
+      "演示文稿",
+      "排版"
+    ]
+  },
+  {
+    "kind": "app",
+    "title": "Runway",
+    "url": "https://runwayml.com",
+    "category": "视频创作",
+    "description": "以文字或图片为起点生成视频，用于短片制作和镜头预演。",
+    "tags": [
+      "图生视频",
+      "文生视频"
+    ]
+  }
+]
